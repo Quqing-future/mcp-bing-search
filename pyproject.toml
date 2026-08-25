@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-bing-search"
+version = "0.1.0"
+description = "MCP server for web search via Bing with Chinese-engine fallback (Qihoo 360 / Sogou). No API key required; reachable from mainland China."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Quqing-future" }]
+urls = { Repository = "https://github.com/Quqing-future/mcp-bing-search" }
+keywords = ["mcp", "search", "bing", "reasonix", "china", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = [
+    "mcp>=1.0",
+    "httpx>=0.27",
+    "lxml>=5.0",
+]
+
+[project.scripts]
+mcp-bing-search = "mcp_bing_search:main"
+
+[tool.setuptools]
+py-modules = ["mcp_bing_search"]
