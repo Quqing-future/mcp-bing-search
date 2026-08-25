@@ -9,6 +9,9 @@ A local **MCP server** for web search that works from **mainland China without a
 It was built to replace public searxng instances (e.g. `baresearch.org`), which are
 unreachable from mainland China and return nothing for Chinese long-tail queries.
 
+> **Not affiliated with Microsoft's official `mcp-server-bing-search`** (which
+> requires an API key) — this is a no-key, China-friendly alternative.
+
 ## Why this exists
 
 | Problem | This project's answer |
