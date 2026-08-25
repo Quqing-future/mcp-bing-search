@@ -59,10 +59,10 @@ BING_IRRELEVANT_HTML = """
 # 360 results that ARE relevant to the Chinese fallback test query
 SO360_RELEVANT_HTML = """
 <html><body>
-<h3 class="res-title"><a href="https://www.so.com/link?m=aaa">西南医科大学 二手书 交易市场</a></h3>
-<p>校内二手书交流</p>
-<h3 class="res-title"><a href="https://www.so.com/link?m=bbb">西南医科大学 论坛</a></h3>
-<p>学生社区</p>
+<h3 class="res-title"><a href="https://www.so.com/link?m=aaa">本地大模型 部署 教程 合集</a></h3>
+<p>从零开始部署本地大模型</p>
+<h3 class="res-title"><a href="https://www.so.com/link?m=bbb">本地大模型 交流群</a></h3>
+<p>社区讨论</p>
 </body></html>
 """
 
@@ -223,13 +223,13 @@ class TestRelevant(unittest.TestCase):
 
     def test_irrelevant(self) -> None:
         results = [{"title": "Hello", "url": "https://x.com/3", "snippet": "world"}]
-        self.assertFalse(m._relevant(results, "西南医科大学 二手书"))
+        self.assertFalse(m._relevant(results, "本地大模型 部署教程"))
 
     def test_no_tokens_means_relevant(self) -> None:
         self.assertTrue(m._relevant([], "a"))  # token shorter than 2 chars is dropped
 
     def test_has_cjk(self) -> None:
-        self.assertTrue(m._has_cjk("西南医科大学 2026"))
+        self.assertTrue(m._has_cjk("本地大模型 2026"))
         self.assertFalse(m._has_cjk("best pizza in naples"))
 
 
@@ -271,9 +271,9 @@ class TestWebSearch(unittest.TestCase):
             }
         )
         with _patch(fake):
-            out = m.web_search("西南医科大学 二手书")
+            out = m.web_search("本地大模型 部署教程")
         self.assertIn("[360]", out)
-        self.assertIn("西南医科大学 二手书 交易市场", out)
+        self.assertIn("本地大模型 部署 教程 合集", out)
 
     def test_fallback_flag_disables_retry(self) -> None:
         fake = FakeClient(
@@ -283,7 +283,7 @@ class TestWebSearch(unittest.TestCase):
             }
         )
         with _patch(fake):
-            out = m.web_search("西南医科大学 二手书", fallback=False)
+            out = m.web_search("本地大模型 部署教程", fallback=False)
         self.assertIn("[bing]", out)
         urls = fake.called_urls()
         self.assertFalse(any("so.com" in u for u in urls))

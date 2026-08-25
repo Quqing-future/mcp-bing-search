@@ -112,7 +112,7 @@ cn.bing.com  →  www.so.com  →  www.sogou.com
    browser User-Agent.
 2. **Parse** — `lxml` XPath extracts `title / url / snippet` from `li.b_algo` nodes.
 3. **Relevance check** — if no result title/url contains any query token (e.g.
-   "西南医科大学", "二手书"), the result set is considered irrelevant.
+   "本地大模型", "部署教程"), the result set is considered irrelevant.
 4. **Fallback** — on empty/irrelevant Bing results, tries 360 → Sogou and uses the
    first engine with relevant results.
 5. **Link cleanup** — redirect links (`so.com/link?m=...`, `/link?url=...`) are
